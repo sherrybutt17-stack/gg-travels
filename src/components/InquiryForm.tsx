@@ -36,7 +36,13 @@ export function InquiryForm({ variant = "full", dark = false }: { variant?: "ful
       return;
     }
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    // Plain text only, trimmed, with line breaks removed from single-line fields (they feed the email subject).
+    const data: Record<string, string> = {};
+    for (const [k, v] of new FormData(form).entries()) {
+      if (typeof v !== "string") continue;
+      data[k] = k === "Message" ? v.trim().slice(0, 3000) : v.replace(/[\r\n]+/g, " ").trim().slice(0, 254);
+    }
+    if (data.botcheck) return; // honeypot ticked: a bot, drop it silently
     setStatus("sending");
     setError("");
     try {
@@ -103,19 +109,19 @@ export function InquiryForm({ variant = "full", dark = false }: { variant?: "ful
             <div className={`grid gap-4 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2"}`}>
               <div className="sm:col-span-2">
                 <label htmlFor={`${uid}-name`} className={label}>Full Name *</label>
-                <input id={`${uid}-name`} name="Full Name" required autoComplete="name" className={input} placeholder="Your full name" />
+                <input id={`${uid}-name`} name="Full Name" required maxLength={100} autoComplete="name" className={input} placeholder="Your full name" />
               </div>
               <div>
                 <label htmlFor={`${uid}-phone`} className={label}>Phone Number *</label>
-                <input id={`${uid}-phone`} name="Phone Number" type="tel" required autoComplete="tel" inputMode="tel" className={input} placeholder="03XX XXXXXXX" />
+                <input id={`${uid}-phone`} name="Phone Number" type="tel" required maxLength={20} pattern="[0-9+\(\)\-\s]{7,20}" title="Digits, spaces, +, - and brackets only" autoComplete="tel" inputMode="tel" className={input} placeholder="03XX XXXXXXX" />
               </div>
               <div>
                 <label htmlFor={`${uid}-email`} className={label}>Email Address *</label>
-                <input id={`${uid}-email`} name="Email Address" type="email" required autoComplete="email" className={input} placeholder="you@example.com" />
+                <input id={`${uid}-email`} name="Email Address" type="email" required maxLength={254} autoComplete="email" className={input} placeholder="you@example.com" />
               </div>
               <div>
                 <label htmlFor={`${uid}-dest`} className={label}>Country / Visa Destination *</label>
-                <input id={`${uid}-dest`} name="Country / Visa Destination" required className={input} placeholder="e.g. Malaysia" />
+                <input id={`${uid}-dest`} name="Country / Visa Destination" required maxLength={80} className={input} placeholder="e.g. Malaysia" />
               </div>
               <div>
                 <label htmlFor={`${uid}-service`} className={label}>Service Interested In *</label>
@@ -136,7 +142,7 @@ export function InquiryForm({ variant = "full", dark = false }: { variant?: "ful
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor={`${uid}-msg`} className={label}>Message / Additional Details</label>
-                <textarea id={`${uid}-msg`} name="Message" rows={compact ? 3 : 5} className={`${input} py-3`} placeholder="Tell us about your plans, dates and budget" />
+                <textarea id={`${uid}-msg`} name="Message" maxLength={3000} rows={compact ? 3 : 5} className={`${input} py-3`} placeholder="Tell us about your plans, dates and budget" />
               </div>
             </div>
 

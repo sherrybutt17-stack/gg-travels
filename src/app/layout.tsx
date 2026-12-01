@@ -20,6 +20,7 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  referrer: "strict-origin-when-cross-origin",
   title: {
     default: "GG Travels & Tours | Visa Services & Tailor-Made Trips from Pakistan",
     template: "%s | GG Travels & Tours",

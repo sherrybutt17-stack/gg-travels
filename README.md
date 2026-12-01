@@ -1,6 +1,6 @@
 # GG Travels & Tours — website
 
-Static Next.js site (App Router, Tailwind CSS v4, Motion/Framer Motion, Lenis smooth scroll), exported to `out/` and hosted on GitHub Pages at https://ggtravels.tours.
+Static Next.js site (App Router, Tailwind CSS v4, Motion/Framer Motion, Lenis smooth scroll), exported to `out/` and hosted on GitHub Pages at https://ggtravelsandtours.com.
 
 ## Run locally
 
@@ -42,12 +42,23 @@ Until the key is set, the form shows a "not configured" notice and never pretend
 
 ## Deploy (GitHub Pages)
 
-The workflow `.github/workflows/deploy.yml` builds on every push to `main` and publishes `out/`. `public/CNAME` is set to `ggtravels.tours`. To switch the domain from GoHighLevel to GitHub Pages, update DNS at your registrar:
+Repo: https://github.com/sherrybutt17-stack/gg-travels. The workflow `.github/workflows/deploy.yml` builds on every push to `main` and publishes `out/`. The custom domain `ggtravelsandtours.com` is set in Repo → Settings → Pages (`public/CNAME` matches). The build reads the Pages base path automatically, so the same code works at `<user>.github.io/gg-travels/` or at the root of the custom domain.
 
-- `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- `CNAME` for `www` pointing to `<github-username>.github.io`
+DNS lives at Hostinger (hPanel → Domains → ggtravelsandtours.com → DNS / Nameservers). Replace the existing `@` A records and the `www` record with:
 
-Then enable **Enforce HTTPS** in Repo → Settings → Pages.
+- `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `AAAA` `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (optional, IPv6)
+- `CNAME` `www` → `sherrybutt17-stack.github.io`
+
+Once GitHub shows the certificate as issued, tick **Enforce HTTPS** in Repo → Settings → Pages.
+
+## Security
+
+- **Content-Security-Policy**: GitHub Pages can't send custom headers, so `scripts/add-csp.mjs` (run by `npm run build`) writes a CSP `<meta>` into every page. Inline scripts are allowed only by SHA-256 hash, and scripts load only from this site. The only outside address the page may contact is `api.web3forms.com` (the contact form). If you add any third-party script, font, image host or embed, add it to the policy in that file or the browser will block it.
+- **Form**: honeypot, length limits, phone pattern, line breaks stripped from fields that go into the email subject, success shown only when Web3Forms confirms.
+- **CI**: actions pinned to commit SHAs, GitHub-owned actions only, least-privilege tokens, `npm ci --ignore-scripts`, `npm audit` fails the build on high/critical issues.
+- **Repo**: secret scanning + push protection, Dependabot alerts and security fixes, `main` protected from force-push and deletion, wiki/projects off.
+- **Not possible on GitHub Pages alone**: HSTS, `X-Frame-Options`/`frame-ancestors`, `Permissions-Policy` and other response headers. Putting the domain behind Cloudflare (free plan) would allow them.
 
 ## Image credits
 

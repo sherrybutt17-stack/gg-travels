@@ -5,7 +5,7 @@
 ## Working rules
 - Never print or commit secrets (`.env.local` holds `NEXT_PUBLIC_WEB3FORMS_KEY`; report only set/missing).
 - Content facts (prices, times, documents, numbers) come only from the client spec below; never invent missing ones — use TODO placeholders in `src/config/site.ts`.
-- Phase status: **Phase 2 built + full QA passed (2026-11-30)** — client chose Variant A ("Classic Elevated"), then asked for a RepStack-style boxed look: every section is an inset rounded `.panel`, heroes are exactly one screen (`.hero-screen`), destination + "more visa" tiles are squares. Tour Packages removed at client request. All pages + 12 visa detail pages live locally. Pending: Web3Forms key, Instagram/Facebook URLs, address, GitHub repo + DNS.
+- Phase status: **Phase 2 built + full QA passed (2026-11-30)** — client chose Variant A ("Classic Elevated"), then asked for a RepStack-style boxed look: every section is an inset rounded `.panel`, heroes are exactly one screen (`.hero-screen`), destination + "more visa" tiles are squares. Tour Packages removed at client request. All pages + 12 visa detail pages live locally. Live on GitHub Pages (repo sherrybutt17-stack/gg-travels, 2026-12-01); domain is **ggtravelsandtours.com** (Hostinger DNS), security hardening done (CSP via scripts/add-csp.mjs — update it when adding any third-party resource). Pending: Web3Forms key, Instagram/Facebook URLs, address, DNS switch at Hostinger, Enforce HTTPS.
 
 ---
 
@@ -79,7 +79,7 @@ Scaffold the Next.js project below, the shared data files, and the brand tokens.
 - **lucide-react** for icons, plus inline SVG for the WhatsApp, Instagram and Facebook brand marks.
 - All dependency versions are pinned from the current stable releases at install time.
 - No bulk cloning of GitHub repos. Instead, the installed skills guide the work and checks: `magic-ui`/`react-bits` for animation patterns, `schema`, `seo-audit`, `ai-seo`/`seo-geo` for SEO and AEO/GEO, `cro` for the contact page, `copywriting` for replacement copy.
-- **Deploy:** a GitHub Actions workflow (`.github/workflows/deploy.yml`) builds and publishes `out/` to GitHub Pages. `public/CNAME` is set to `ggtravels.tours`. Pointing DNS from GHL to GitHub is the user's step; it will be documented in the README.
+- **Deploy:** a GitHub Actions workflow (`.github/workflows/deploy.yml`) builds and publishes `out/` to GitHub Pages. `public/CNAME` is set to `ggtravelsandtours.com`. Pointing DNS from GHL to GitHub is the user's step; it will be documented in the README.
 
 ### Contact form → Gmail (no backend on GitHub Pages)
 - The form POSTs JSON to **Web3Forms** (`https://api.web3forms.com/submit`), which emails ggtravelsandtourspk@gmail.com.

@@ -16,7 +16,7 @@ export const site = {
   name: "GG Travels & Tours",
   shortName: "GG Travels",
   tagline: "Explore More. Travel Better.",
-  url: "https://ggtravels.tours",
+  url: "https://ggtravelsandtours.com",
   email: "ggtravelsandtourspk@gmail.com",
   instagram: "https://www.instagram.com/ggtravelsandtours.pk/",
   facebook: "https://www.facebook.com/ggtravelsandtours.pk",
