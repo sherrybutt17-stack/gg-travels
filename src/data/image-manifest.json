@@ -1,0 +1,81 @@
+{
+ "/images/azerbaijan.webp": [
+  384,
+  640,
+  828,
+  1024
+ ],
+ "/images/bali-terraces.webp": [
+  384,
+  640,
+  828,
+  1080,
+  1440,
+  1920
+ ],
+ "/images/bali.webp": [
+  384,
+  460
+ ],
+ "/images/dubai.webp": [
+  384,
+  640,
+  828,
+  1024
+ ],
+ "/images/hero-collage.webp": [
+  384,
+  640,
+  828,
+  1080,
+  1440,
+  1536
+ ],
+ "/images/logo.webp": [
+  64,
+  128,
+  256,
+  400
+ ],
+ "/images/malaysia.webp": [
+  384,
+  640,
+  828,
+  1024
+ ],
+ "/images/singapore.webp": [
+  384,
+  640,
+  828,
+  1024
+ ],
+ "/images/thailand-islands.webp": [
+  384,
+  640,
+  828,
+  1080,
+  1440,
+  1920,
+  2048
+ ],
+ "/images/thailand.webp": [
+  384,
+  640,
+  828,
+  1024
+ ],
+ "/images/turkey.webp": [
+  384,
+  640,
+  828,
+  1024
+ ],
+ "/images/uzbekistan.webp": [
+  384,
+  640,
+  828,
+  1080,
+  1440,
+  1920
+ ]
+}

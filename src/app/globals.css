@@ -1,26 +1,176 @@
 @import "tailwindcss";
 
+/* GG Travels & Tours brand tokens — taken from the live ggtravels.tours site. */
+@theme {
+  --color-navy-950: #011a33;
+  --color-navy-900: #02264a;
+  --color-navy-800: #032844;
+  --color-navy-700: #062d4b;
+  --color-navy-600: #0b3b62;
+  --color-sky-500: #3baae6;
+  --color-sky-400: #63b3ed;
+  --color-sky-700: #17699e; /* accessible text blue (5.9:1 on white) */
+  --color-brand-blue: #188bf6;
+  --color-brand-blue-deep: #155eef;
+  --color-gold-400: #ffc271;
+  --color-gold-500: #f6ad55;
+  --color-gold-600: #e8973a;
+  --color-gold-700: #9a5a0c; /* accessible text gold (5.5:1 on white) */
+  --color-slate-ink: #101828;
+  --color-slate-brand: #4c5666;
+  --color-mist: #f2f6f7;
+  --color-sand: #faf7f2;
+  --color-whatsapp: #108043; /* WhatsApp green darkened for white-text contrast (5.0:1) */
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.06), 0 12px 32px -8px rgb(2 38 74 / 0.2);
+  --shadow-lift: 0 2px 4px rgb(16 24 40 / 0.06), 0 24px 48px -12px rgb(2 38 74 / 0.28);
+  --shadow-glow: 0 10px 40px -10px rgb(255 194 113 / 0.55);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #101828;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scrolling */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-navy-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Boxed "panel" sections: each section is its own rounded box, inset from the screen edge. */
+.panel {
+  margin: 10px 10px 0;
+  border-radius: 20px;
+  overflow: clip;
+}
+@media (min-width: 768px) {
+  .panel {
+    margin: 12px 12px 0;
+    border-radius: 24px;
+  }
+}
+.panel-light {
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgb(59 170 230 / 0.1), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, rgb(255 194 113 / 0.12), transparent 70%),
+    linear-gradient(180deg, #f7fafc 0%, #ffffff 100%);
+  border: 1px solid rgb(2 38 74 / 0.06);
+}
+/* Each hero fills exactly one screen (viewport minus the panel inset). */
+.hero-screen {
+  min-height: calc(100svh - 20px);
+}
+@media (min-width: 768px) {
+  .hero-screen {
+    min-height: calc(100svh - 24px);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .bg-brand-gradient {
+    background-image: linear-gradient(114deg, var(--color-navy-700) 35%, var(--color-sky-500) 100%);
+  }
+  .bg-brand-gradient-soft {
+    background-image: linear-gradient(92deg, var(--color-navy-800) 0%, var(--color-sky-500) 93%);
+  }
+  .text-gold-gradient {
+    background-image: linear-gradient(100deg, #ffd9a0 0%, var(--color-gold-400) 45%, var(--color-gold-600) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Subtle film grain for dark sections */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Above-the-fold entrance animations run in pure CSS so they start on first paint,
+   without waiting for JavaScript (keeps Largest Contentful Paint fast). */
+/* Start at 1% opacity (not 0) so the browser counts the text as painted immediately. */
+@keyframes gg-rise {
+  from { opacity: 0.01; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gg-word-up {
+  from { opacity: 0.01; transform: translateY(0.45em); }
+  to { opacity: 1; transform: none; }
+}
+.anim-rise {
+  animation: gg-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-word {
+  animation: gg-word-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

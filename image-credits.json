@@ -1,0 +1,32 @@
+{
+ "thailand": {
+  "title": "Long-tail boats moored near a sandy beach at sunset with calm sea and dark limestone islands on the horizon view at Phi Phi Island, Thailand.",
+  "creator": "Akramul Hasan",
+  "creator_url": "https://akramul.net",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "foreign_landing_url": "https://wordpress.org/photos/photo/2146972ff9/",
+  "source": "wordpress"
+ },
+ "bali": {
+  "title": "Rice terraces, Bali",
+  "creator": "Vyacheslav Argenberg",
+  "creator_url": "https://commons.wikimedia.org/wiki/User:Argenberg",
+  "license": "by",
+  "license_version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=152722165",
+  "source": "wikimedia"
+ },
+ "uzbekistan": {
+  "title": "Sher Dor Madrasa from Ulughbek Minaret, The Registan, Samarkand, Uzbekistan (6134557746)",
+  "creator": "Fabio Achilli from Milano, Italy",
+  "creator_url": "https://www.flickr.com/people/63503049@N03",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=109954549",
+  "source": "wikimedia"
+ }
+}

@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GG Travels & Tours — website
 
-## Getting Started
+Static Next.js site (App Router, Tailwind CSS v4, Motion/Framer Motion, Lenis smooth scroll), exported to `out/` and hosted on GitHub Pages at https://ggtravels.tours.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build        # static export to ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to edit content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+|---|---|
+| Phone numbers, email, WhatsApp routing, Instagram/Facebook URLs, address | `src/config/site.ts` |
+| Visa destinations, prices, processing times, documents, WhatsApp messages | `src/data/visas.ts` |
+| Destinations, testimonials, FAQs, hero copy | `src/data/content.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Items still to supply (search for `TODO(client)`): business address.
 
-## Learn More
+## Adding or replacing photos
 
-To learn more about Next.js, take a look at the following resources:
+Put the photo in `public/images/` as a `.webp` file, then run:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run images
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This creates the smaller phone/tablet sizes (e.g. `hero.w640.webp`) and updates `src/data/image-manifest.json`, so each device downloads the right size.
 
-## Deploy on Vercel
+## Contact form → Gmail (Web3Forms)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+GitHub Pages can't run server code, so the form posts to [Web3Forms](https://web3forms.com), which emails each inquiry to **ggtravelsandtourspk@gmail.com**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Go to https://web3forms.com, enter `ggtravelsandtourspk@gmail.com`, and copy the access key they email you.
+2. Local: create `.env.local` (git-ignored) containing `NEXT_PUBLIC_WEB3FORMS_KEY=<your key>`, then run `chmod 600 .env.local`.
+3. GitHub: go to Repo → Settings → Secrets and variables → Actions → New secret, and add `NEXT_PUBLIC_WEB3FORMS_KEY`.
+
+Until the key is set, the form shows a "not configured" notice and never pretends to send. The success message appears only after Web3Forms confirms delivery.
+
+## Deploy (GitHub Pages)
+
+The workflow `.github/workflows/deploy.yml` builds on every push to `main` and publishes `out/`. `public/CNAME` is set to `ggtravels.tours`. To switch the domain from GoHighLevel to GitHub Pages, update DNS at your registrar:
+
+- `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `CNAME` for `www` pointing to `<github-username>.github.io`
+
+Then enable **Enforce HTTPS** in Repo → Settings → Pages.
+
+## Image credits
+
+The client's own photos come from the original GoHighLevel site. These additional photos are openly licensed:
+
+| File | Title / creator | License | Source |
+|---|---|---|---|
+| `thailand-islands.webp` | Long-tail boats at Phi Phi Island — Akramul Hasan | CC0 1.0 | https://wordpress.org/photos/photo/2146972ff9/ |
+| `bali-terraces.webp` | Rice terraces, Bali — Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/w/index.php?curid=152722165 |
+| `uzbekistan.webp` | Sher Dor Madrasa, The Registan, Samarkand — Fabio Achilli | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=109954549 |
+
+CC BY photos are credited on the `/photo-credits/` page, linked from the footer.
