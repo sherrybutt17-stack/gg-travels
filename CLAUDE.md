@@ -184,3 +184,6 @@ Scaffold the Next.js project below, the shared data files, and the brand tokens.
    - confirm the success message appears only after the API responds;
    - with no key, confirm no fake success.
 7. Creating the GitHub repo, pushing, and enabling Pages are outward-facing steps. They wait for the user's go-ahead after the local build is verified.
+
+## Delegation
+When handing work to a subagent, use the `worker` agent instead of `fork`, unless the task needs this conversation's full context.
